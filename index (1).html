@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Auxílio de Mira</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{
+  margin:0;
+  background:black;
+  font-family:Arial;
+  color:white;
+  overflow:hidden;
+}
+canvas{
+  position:fixed;
+  inset:0;
+  opacity:0.25;
+}
+.panel{
+  position:relative;
+  z-index:2;
+  width:92%;
+  max-width:380px;
+  margin:40px auto;
+  border:2px solid red;
+  border-radius:18px;
+  padding:18px;
+  box-shadow:0 0 25px red;
+  background:rgba(0,0,0,0.85);
+}
+h2{text-align:center;margin:5px 0 15px}
+.tabs{
+  display:flex;
+  justify-content:space-between;
+}
+.tabs button{
+  width:32%;
+  padding:10px;
+  background:#300;
+  border:none;
+  border-radius:10px;
+  color:white;
+}
+label{
+  display:flex;
+  justify-content:space-between;
+  margin:8px 0;
+}
+input[type=range],select{width:100%}
+.start{
+  width:90px;
+  height:90px;
+  border-radius:50%;
+  background:red;
+  margin:20px auto;
+  box-shadow:0 0 20px red;
+}
+.start.active{
+  background:lime;
+  box-shadow:0 0 25px lime;
+}
+.log{
+  border:1px solid lime;
+  padding:10px;
+  font-size:12px;
+  color:lime;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+
+<div class="panel">
+  <h2>@lcn.qzx</h2>
+
+  <div class="tabs">
+    <button>Aimbot</button>
+    <button>Otimização</button>
+    <button>Iniciar</button>
+  </div>
+
+  <p>Nível da precisão</p>
+  <input type="range" min="0" max="200" value="200">
+
+  <label>Priorizar cabeça <input type="checkbox"></label>
+  <label>Melhorar precisão <input type="checkbox"></label>
+  <label>Estabilizar mira <input type="checkbox"></label>
+  <label>Aimbot legit <input type="checkbox"></label>
+
+  <p>FOV</p>
+  <input type="range" min="0" max="180" value="150">
+
+  <select>
+    <option>cabeça</option>
+    <option>pescoço</option>
+    <option>queixo</option>
+  </select>
+
+  <div class="start" id="start"></div>
+
+  <div class="log" id="log">Aguardando comando...</div>
+</div>
+
+<script>
+// BOTÃO VERDE
+document.getElementById("start").onclick = function(){
+  this.classList.add("active");
+  const log=document.getElementById("log");
+  log.innerHTML=
+  "> Iniciando rotinas...<br>"+
+  "> Carregando módulos...<br>"+
+  "> Configurando precisão...<br>"+
+  "> Abrindo Free Fire...";
+
+  // TENTATIVA REAL
+  setTimeout(()=>{
+    window.location.href =
+    "intent://launch/#Intent;package=com.dts.freefireth;end";
+
+    // FALLBACK
+    setTimeout(()=>{
+      window.location.href =
+      "https://play.google.com/store/apps/details?id=com.dts.freefireth";
+    },2000);
+  },1500);
+};
+
+// MATRIX
+const c=document.getElementById("matrix");
+const ctx=c.getContext("2d");
+c.width=innerWidth;c.height=innerHeight;
+let y=Array(300).fill(0);
+setInterval(()=>{
+  ctx.fillStyle="rgba(0,0,0,0.1)";
+  ctx.fillRect(0,0,c.width,c.height);
+  ctx.fillStyle="red";
+  y.forEach((v,i)=>{
+    ctx.fillText(Math.random()>0.5?"1":"0",i*10,v);
+    y[i]=v>c.height?0:v+10;
+  });
+},50);
+</script>
+
+</body>
+</html>
